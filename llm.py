@@ -27,6 +27,10 @@ CHAT_TIMEOUT = float(os.environ.get("SS_LLM_TIMEOUT", "25"))
 _llm = None
 _failed = False
 _lock = threading.Lock()
+# llama.cpp contexts are NOT thread-safe: concurrent create_chat_completion
+# calls on the same Llama object segfault the process (exit 139), so all
+# inference is serialized through this lock.
+_infer_lock = threading.Lock()
 
 
 def available() -> bool:
@@ -74,7 +78,8 @@ def warmup():
     llm = _load()
     if llm is not None:
         try:
-            llm.create_chat_completion(messages=[{"role": "user", "content": "hi"}], max_tokens=1)
+            with _infer_lock:
+                llm.create_chat_completion(messages=[{"role": "user", "content": "hi"}], max_tokens=1)
             print("[llm] warmup complete", flush=True)
         except Exception as exc:
             print(f"[llm] warmup skipped: {exc}")
@@ -83,12 +88,13 @@ def warmup():
 def _chat_once(messages, temperature, max_tokens):
     llm = _load()
     if llm is not None:
-        if os.environ.get("SS_LLAMA_SEED") is None:
-            try:
-                llm.set_seed(random.randint(1, 2 ** 31 - 1))
-            except Exception:
-                pass
-        out = llm.create_chat_completion(messages=messages, temperature=temperature, max_tokens=max_tokens)
+        with _infer_lock:
+            if os.environ.get("SS_LLAMA_SEED") is None:
+                try:
+                    llm.set_seed(random.randint(1, 2 ** 31 - 1))
+                except Exception:
+                    pass
+            out = llm.create_chat_completion(messages=messages, temperature=temperature, max_tokens=max_tokens)
         return out["choices"][0]["message"]["content"]
     payload = {"model": MODEL_NAME, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}
     req = urllib.request.Request(HTTP_URL, data=json.dumps(payload).encode("utf-8"),
