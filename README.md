@@ -8,6 +8,7 @@ sdk_version: 6.16.0
 python_version: '3.13'
 app_file: server.py
 pinned: false
+hardware: zero-gpu
 license: mit
 short_description: A pixel village where you win hearts to craft, judged by AI
 models:

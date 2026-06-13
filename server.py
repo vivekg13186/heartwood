@@ -8,9 +8,6 @@ from fastapi.responses import HTMLResponse, FileResponse
 import ai
 
 
-import subprocess
-subprocess.run("pip install -V llama_cpp_python==0.2.90", shell=True)
-
 app = Server()
 HERE = os.path.dirname(os.path.abspath(__file__))
 
