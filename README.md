@@ -40,6 +40,11 @@ Built for the **Build Small Hackathon · An Adventure in Thousand Token Wood**.
   **Pop Hollis** the innkeeper — four villagers who guard treasures and each want
   something from the heart (and are happy to chat).
 
+## Video
+
+
+[![Demo video](https://img.youtube.com/vi/BjoZKTrLSNU/maxresdefault.jpg)](https://youtu.be/BjoZKTrLSNU)
+
 ## How it works
 
 ```
