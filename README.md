@@ -45,6 +45,7 @@ Built for the **Build Small Hackathon · An Adventure in Thousand Token Wood**.
 
 [![Demo video](https://img.youtube.com/vi/BjoZKTrLSNU/maxresdefault.jpg)](https://youtu.be/BjoZKTrLSNU)
 
+
 ## How it works
 
 ```
@@ -122,3 +123,5 @@ treasure or reward, or say something to win the villager over, then press **Ente
 Free assets from https://craftpix.net/
 
 Game Engine https://phaser.io/
+
+X Post https://x.com/i/status/2065865928311550004
